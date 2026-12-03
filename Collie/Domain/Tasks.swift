@@ -20,16 +20,33 @@ struct TaskDraft: Equatable {
     var iconSource: String = "auto"
 }
 
+struct TodayAssignee: Equatable, Identifiable {
+    var id: String { memberId }
+    var memberId: String
+    var name: String
+    var isChild: Bool
+    var status: String
+}
+
 struct TodayTask: Equatable, Identifiable {
     var id: String
     var title: String
     var names: [String]
+    var assignees: [TodayAssignee] = []
     var stars: Int
     var status: String = ""
     var proofType: String = "mark"
     var needsReview: Bool = false
     var iconKey: String?
     var done: Bool { status == "completed" }
+
+    var pendingAssignees: [TodayAssignee] {
+        assignees.filter { canMarkStatus($0.status) }
+    }
+}
+
+func canMarkStatus(_ status: String) -> Bool {
+    status != "approved" && status != "completed" && status != "submitted"
 }
 
 struct ReportUpload: Equatable, Identifiable {
@@ -283,11 +300,20 @@ func proofSummary(draft: TaskDraft, phrases: Phrases) -> String {
 func parseToday(_ root: JSONBox) -> [TodayTask] {
     root.list("items").compactMap { row in
         guard let id = row.string("id"), let title = row.string("title") else { return nil }
-        let names = row.list("assignees").compactMap { $0.string("display_name") }
+        let people = row.list("assignees").compactMap { person -> TodayAssignee? in
+            guard let memberId = person.string("member_id") else { return nil }
+            return TodayAssignee(
+                memberId: memberId,
+                name: person.string("display_name") ?? "",
+                isChild: person.bool("is_child") == true,
+                status: person.string("status") ?? ""
+            )
+        }
         return TodayTask(
             id: id,
             title: title,
-            names: names,
+            names: people.map(\.name).filter { !$0.isEmpty },
+            assignees: people,
             stars: row.int("star_reward") ?? 0,
             status: row.string("status") ?? "",
             proofType: row.string("proof_type") ?? "mark",

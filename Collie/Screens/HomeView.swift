@@ -119,6 +119,9 @@ struct HomeView: View {
             if state.role != .child, state.sessionReady, (state.familyName ?? "").isEmpty, state.needsFamily != false {
                 createFamilyCard
             }
+            if let error = state.cabinetError, !error.isEmpty {
+                Text(phrases.t(error)).foregroundStyle(.red)
+            }
             if state.today.isEmpty {
                 Text(phrases.t("home_today_none")).foregroundStyle(colliePalette(scheme).muted)
             } else {
@@ -337,19 +340,53 @@ struct TodayCard: View {
     @EnvironmentObject private var shell: ShellModel
     @Environment(\.colorScheme) private var scheme
 
+    @State private var pickMember = false
+
+    private var actionable: [TodayAssignee] {
+        let pending = task.pendingAssignees
+        if shell.state.role == .child {
+            return pending.filter { $0.memberId == shell.state.viewerMemberId }
+        }
+        return pending
+    }
+
     var body: some View {
+        let phrases = shell.state.phrases
         CollieCard {
-            HStack(alignment: .top, spacing: 12) {
-                TaskGlyph(key: task.iconKey, title: task.title)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(task.title).font(.system(size: 18, weight: .semibold)).foregroundStyle(colliePalette(scheme).ink)
-                    if !task.names.isEmpty {
-                        Text(task.names.joined(separator: ", ")).foregroundStyle(colliePalette(scheme).muted)
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(alignment: .top, spacing: 12) {
+                    TaskGlyph(key: task.iconKey, title: task.title)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(task.title).font(.system(size: 18, weight: .semibold)).foregroundStyle(colliePalette(scheme).ink)
+                        if !task.names.isEmpty {
+                            Text(task.names.joined(separator: ", ")).foregroundStyle(colliePalette(scheme).muted)
+                        }
+                        Text(phrases.t("family_stars", ["count": String(task.stars)]))
+                            .foregroundStyle(colliePalette(scheme).green)
                     }
-                    Text(shell.state.phrases.t("family_stars", ["count": String(task.stars)]))
-                        .foregroundStyle(colliePalette(scheme).green)
+                }
+                if actionable.count == 1, let person = actionable.first {
+                    PrimaryButton(title: phrases.t("task_done"), enabled: !shell.state.cabinetBusy) {
+                        shell.markDone(occurrenceId: task.id, memberId: person.memberId)
+                    }
+                } else if actionable.count > 1 {
+                    PrimaryButton(title: phrases.t("task_done"), enabled: !shell.state.cabinetBusy) {
+                        pickMember = true
+                    }
+                } else if task.done {
+                    Text(phrases.t("status_completed")).foregroundStyle(colliePalette(scheme).green)
                 }
             }
+        }
+        .confirmationDialog(phrases.t("task_done_who"), isPresented: $pickMember, titleVisibility: .visible) {
+            ForEach(actionable) { person in
+                Button(person.name.isEmpty ? phrases.t("task_done") : person.name) {
+                    shell.markDone(occurrenceId: task.id, memberId: person.memberId)
+                }
+            }
+            Button(phrases.t("action_cancel"), role: .cancel) {}
+        } message: {
+            Text(phrases.t("task_done_who_hint"))
         }
     }
 }

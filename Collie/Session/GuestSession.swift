@@ -235,10 +235,12 @@ final class GuestSession {
         return remember(payload, fallback: nil)
     }
 
-    func completeOccurrence(occurrenceId: String, locale: String, note: String? = nil) async -> Int? {
+    func completeOccurrence(occurrenceId: String, locale: String, note: String? = nil, memberId: String? = nil) async -> Int? {
         lastErrorKey = nil
         guard let token = readToken() else { return nil }
-        let body: [String: Any] = (note?.isEmpty == false) ? ["note": note ?? ""] : [:]
+        var body: [String: Any] = [:]
+        if let note, !note.isEmpty { body["note"] = note }
+        if let memberId, !memberId.isEmpty { body["member_id"] = memberId }
         guard let obj = await postJSON(path: "api/v1/occurrences/\(occurrenceId)/complete", body: body, token: token, locale: locale) else {
             return nil
         }

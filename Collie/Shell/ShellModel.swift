@@ -234,6 +234,24 @@ final class ShellModel: ObservableObject {
         }
     }
 
+    func markDone(occurrenceId: String, memberId: String) {
+        if state.cabinetBusy || pendingReports.contains(occurrenceId) { return }
+        let locale = state.locale
+        state.cabinetBusy = true
+        state.cabinetError = nil
+        Task {
+            let stars = await guests.completeOccurrence(occurrenceId: occurrenceId, locale: locale, memberId: memberId)
+            state.cabinetBusy = false
+            if let stars {
+                state.cabinetError = nil
+                state.starsBalance = stars
+                refreshToday()
+            } else {
+                state.cabinetError = guests.lastErrorKey ?? "error_unreachable"
+            }
+        }
+    }
+
     func openReport(_ occurrenceId: String) {
         if !state.actingAsChild || state.cabinetBusy || pendingReports.contains(occurrenceId) { return }
         state.reportTaskId = occurrenceId
