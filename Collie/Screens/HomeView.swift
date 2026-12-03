@@ -399,24 +399,82 @@ struct MemberCard: View {
 
     var body: some View {
         let phrases = shell.state.phrases
+        let palette = colliePalette(scheme)
         let subtitle = memberSubtitle(member, viewerKinship: shell.state.viewerKinship, phrases: phrases)
+        let letter = member.displayName.trimmingCharacters(in: .whitespacesAndNewlines).first.map { String($0).uppercased() } ?? "?"
         CollieCard {
-            VStack(alignment: .leading, spacing: 8) {
-                Text(member.displayName).font(.system(size: 18, weight: .semibold))
-                if !subtitle.isEmpty { Text(subtitle).foregroundStyle(colliePalette(scheme).muted) }
-                Text(phrases.t("family_stars", ["count": String(member.stars)])).foregroundStyle(colliePalette(scheme).green)
-                if manage {
-                    HStack {
-                        Button(phrases.t("member_open")) { shell.openMember(member.id) }
-                        if member.isChild { Button(phrases.t("home_add_task_child")) { shell.openAddTask(member.id) } }
-                        if member.id != shell.state.viewerMemberId, !(member.inviteUrl ?? "").isEmpty {
-                            Button(phrases.t("member_invite")) { shell.openInvite(member.id) }
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 12) {
+                    Text(letter)
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundStyle(palette.onGreen)
+                        .frame(width: 48, height: 48)
+                        .background(palette.green, in: Circle())
+                    VStack(alignment: .leading, spacing: 2) {
+                        HStack(spacing: 8) {
+                            Text(member.displayName)
+                                .font(.system(size: 18, weight: .semibold))
+                                .foregroundStyle(palette.ink)
+                            if member.isOwner {
+                                Text(phrases.t("family_owner_badge"))
+                                    .font(.system(size: 13, weight: .semibold))
+                                    .foregroundStyle(palette.green)
+                            }
+                        }
+                        if !subtitle.isEmpty {
+                            Text(subtitle).foregroundStyle(palette.muted)
                         }
                     }
-                    .foregroundStyle(colliePalette(scheme).green)
+                    Spacer(minLength: 8)
+                    Text(phrases.t("family_stars", ["count": String(member.stars)]))
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(palette.ink)
+                }
+                if manage {
+                    HStack(spacing: 8) {
+                        MemberAction(symbol: "person.crop.circle", title: phrases.t("member_open_profile")) {
+                            shell.openMember(member.id)
+                        }
+                        if member.isChild {
+                            MemberAction(symbol: "calendar.badge.plus", title: phrases.t("home_add_task_child")) {
+                                shell.openAddTask(member.id)
+                            }
+                        }
+                        if member.id != shell.state.viewerMemberId, !(member.inviteUrl ?? "").isEmpty {
+                            MemberAction(symbol: "qrcode", title: phrases.t("member_invite")) {
+                                shell.openInvite(member.id)
+                            }
+                        }
+                    }
                 }
             }
         }
+    }
+}
+
+private struct MemberAction: View {
+    var symbol: String
+    var title: String
+    var action: () -> Void
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        let palette = colliePalette(scheme)
+        Button(action: action) {
+            HStack(spacing: 6) {
+                Image(systemName: symbol)
+                    .font(.system(size: 16, weight: .semibold))
+                Text(title)
+                    .font(.system(size: 14, weight: .semibold))
+                    .lineLimit(1)
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: 44)
+            .foregroundStyle(palette.green)
+            .background(palette.green.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(title)
     }
 }
 
