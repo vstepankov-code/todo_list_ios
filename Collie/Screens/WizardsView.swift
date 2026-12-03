@@ -377,7 +377,8 @@ struct RewardFormView: View {
     @State private var title = ""
     @State private var about = ""
     @State private var stars = 5
-    @State private var stock = ""
+    @State private var stockLimited = false
+    @State private var stockCount = 1
     @State private var oneEach = false
     @State private var photos: [ReportUpload] = []
     @State private var picker: PhotosPickerItem?
@@ -392,7 +393,19 @@ struct RewardFormView: View {
                 TextField(phrases.t("rewards_name"), text: $title).textFieldStyle(.roundedBorder)
                 TextField(phrases.t("rewards_description"), text: $about, axis: .vertical).textFieldStyle(.roundedBorder)
                 Stepper(phrases.t("family_stars", ["count": String(stars)]), value: $stars, in: 1...999)
-                TextField(phrases.t("rewards_stock"), text: $stock).textFieldStyle(.roundedBorder)
+                Toggle(isOn: $stockLimited) {
+                    Text(phrases.t("rewards_stock_limited"))
+                }
+                .tint(colliePalette(scheme).green)
+                if stockLimited {
+                    Stepper(value: $stockCount, in: 1...100000) {
+                        HStack {
+                            Text(phrases.t("rewards_stock"))
+                            Spacer()
+                            Text("\(stockCount)")
+                        }
+                    }
+                }
                 Toggle(isOn: $oneEach) {
                     Text(phrases.t("rewards_one_each"))
                 }
@@ -404,7 +417,7 @@ struct RewardFormView: View {
                         title: title.trimmingCharacters(in: .whitespacesAndNewlines),
                         description: about.trimmingCharacters(in: .whitespacesAndNewlines),
                         starCost: stars,
-                        stock: Int(stock),
+                        stock: stockLimited ? stockCount : nil,
                         perMemberLimit: oneEach ? 1 : nil,
                         photos: photos
                     ))
@@ -418,7 +431,13 @@ struct RewardFormView: View {
                 title = existing.title
                 about = existing.description ?? ""
                 stars = existing.stars
-                stock = existing.stock.map(String.init) ?? ""
+                if let count = existing.stock, count > 0 {
+                    stockLimited = true
+                    stockCount = count
+                } else {
+                    stockLimited = false
+                    stockCount = 1
+                }
                 oneEach = (existing.perMemberLimit ?? 0) > 0
             }
         }
