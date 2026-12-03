@@ -64,8 +64,7 @@ final class GuestSession {
     }
 
     func chooseRole(_ role: DeviceRole, locale: String) async -> GuestSessionResult? {
-        let token = readToken() ?? await restore(locale: locale)?.token
-        guard let token else { return nil }
+        guard let token = await savedOrRestoredToken(locale: locale) else { return nil }
         guard let body = await post(
             path: "api/v1/auth/role",
             body: ["is_child": role == .child],
@@ -177,8 +176,7 @@ final class GuestSession {
 
     func memberProfile(memberId: String, period: String, locale: String) async -> JSONBox? {
         lastErrorKey = nil
-        let token = readToken() ?? await restore(locale: locale)?.token
-        guard let token else { return nil }
+        guard let token = await savedOrRestoredToken(locale: locale) else { return nil }
         return await getJSON(path: "api/v1/members/\(memberId)/profile?period=\(period)", token: token, locale: locale)
     }
 
@@ -298,6 +296,11 @@ final class GuestSession {
     func savedEmail() -> String? { savedSignedIn() ? readEmail() : nil }
 
     func rememberedEmail() -> String? { readEmail() }
+
+    private func savedOrRestoredToken(locale: String) async -> String? {
+        if let token = readToken() { return token }
+        return await restore(locale: locale)?.token
+    }
 
     private func ensureAdult(locale: String) async -> GuestSessionResult? {
         if readToken() == nil { _ = await restore(locale: locale) }
