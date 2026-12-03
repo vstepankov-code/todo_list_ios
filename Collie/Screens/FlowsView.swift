@@ -112,6 +112,9 @@ struct RewardsPage: View {
                         Text(reward.title).font(.system(size: 18, weight: .semibold))
                         if let about = reward.description, !about.isEmpty { Text(about).foregroundStyle(colliePalette(scheme).muted) }
                         Text(phrases.t("family_stars", ["count": String(reward.stars)])).foregroundStyle(colliePalette(scheme).green)
+                        if reward.perMemberLimit == 1 {
+                            Text(phrases.t("rewards_one_each")).foregroundStyle(colliePalette(scheme).muted)
+                        }
                         if shell.state.role != .child, !archive {
                             HStack {
                                 Button(phrases.t("rewards_edit")) { shell.openRewardEditor(reward.id) }

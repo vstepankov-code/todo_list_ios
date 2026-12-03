@@ -378,7 +378,7 @@ struct RewardFormView: View {
     @State private var about = ""
     @State private var stars = 5
     @State private var stock = ""
-    @State private var limit = ""
+    @State private var oneEach = false
     @State private var photos: [ReportUpload] = []
     @State private var picker: PhotosPickerItem?
 
@@ -393,7 +393,10 @@ struct RewardFormView: View {
                 TextField(phrases.t("rewards_description"), text: $about, axis: .vertical).textFieldStyle(.roundedBorder)
                 Stepper(phrases.t("family_stars", ["count": String(stars)]), value: $stars, in: 1...999)
                 TextField(phrases.t("rewards_stock"), text: $stock).textFieldStyle(.roundedBorder)
-                TextField(phrases.t("rewards_per_member"), text: $limit).textFieldStyle(.roundedBorder)
+                Toggle(isOn: $oneEach) {
+                    Text(phrases.t("rewards_one_each"))
+                }
+                .tint(colliePalette(scheme).green)
                 PhotosPicker(selection: $picker, matching: .images) { Text(phrases.t("rewards_photo_add")) }
                 if let error = shell.state.rewardError { Text(phrases.t(error)).foregroundStyle(.red) }
                 PrimaryButton(title: phrases.t("action_save"), enabled: !shell.state.rewardBusy) {
@@ -402,7 +405,7 @@ struct RewardFormView: View {
                         description: about.trimmingCharacters(in: .whitespacesAndNewlines),
                         starCost: stars,
                         stock: Int(stock),
-                        perMemberLimit: Int(limit),
+                        perMemberLimit: oneEach ? 1 : nil,
                         photos: photos
                     ))
                 }
@@ -416,7 +419,7 @@ struct RewardFormView: View {
                 about = existing.description ?? ""
                 stars = existing.stars
                 stock = existing.stock.map(String.init) ?? ""
-                limit = existing.perMemberLimit.map(String.init) ?? ""
+                oneEach = (existing.perMemberLimit ?? 0) > 0
             }
         }
         .onChange(of: picker) { _, item in
