@@ -3,19 +3,52 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 77;
+	objectVersion = 56;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		B10000000000000000000001 /* CollieApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000001 /* CollieApp.swift */; };
+		B10000000000000000000002 /* DeviceRole.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000002 /* DeviceRole.swift */; };
+		B10000000000000000000003 /* Family.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000003 /* Family.swift */; };
+		B10000000000000000000004 /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000004 /* Profile.swift */; };
+		B10000000000000000000005 /* Review.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000005 /* Review.swift */; };
+		B10000000000000000000006 /* TaskIcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000006 /* TaskIcons.swift */; };
+		B10000000000000000000007 /* Tasks.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000007 /* Tasks.swift */; };
+		B10000000000000000000008 /* Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000008 /* Catalog.swift */; };
+		B10000000000000000000009 /* DeviceIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000009 /* DeviceIdentity.swift */; };
+		B1000000000000000000000A /* FlowsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000000A /* FlowsView.swift */; };
+		B1000000000000000000000B /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000000B /* HomeView.swift */; };
+		B1000000000000000000000C /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000000C /* RootView.swift */; };
+		B1000000000000000000000D /* WizardsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000000D /* WizardsView.swift */; };
+		B1000000000000000000000E /* GuestSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000000E /* GuestSession.swift */; };
+		B1000000000000000000000F /* ShellModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000000F /* ShellModel.swift */; };
+		B10000000000000000000010 /* JSONBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000010 /* JSONBox.swift */; };
+		B10000000000000000000011 /* CollieTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000011 /* CollieTheme.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
-		C0B1E0000000000000000001 /* Collie.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Collie.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F10000000000000000000001 /* CollieApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollieApp.swift; sourceTree = "<group>"; };
+		F10000000000000000000002 /* DeviceRole.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceRole.swift; sourceTree = "<group>"; };
+		F10000000000000000000003 /* Family.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Family.swift; sourceTree = "<group>"; };
+		F10000000000000000000004 /* Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profile.swift; sourceTree = "<group>"; };
+		F10000000000000000000005 /* Review.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Review.swift; sourceTree = "<group>"; };
+		F10000000000000000000006 /* TaskIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskIcons.swift; sourceTree = "<group>"; };
+		F10000000000000000000007 /* Tasks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tasks.swift; sourceTree = "<group>"; };
+		F10000000000000000000008 /* Catalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Catalog.swift; sourceTree = "<group>"; };
+		F10000000000000000000009 /* DeviceIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceIdentity.swift; sourceTree = "<group>"; };
+		F1000000000000000000000A /* FlowsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowsView.swift; sourceTree = "<group>"; };
+		F1000000000000000000000B /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		F1000000000000000000000C /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		F1000000000000000000000D /* WizardsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WizardsView.swift; sourceTree = "<group>"; };
+		F1000000000000000000000E /* GuestSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuestSession.swift; sourceTree = "<group>"; };
+		F1000000000000000000000F /* ShellModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellModel.swift; sourceTree = "<group>"; };
+		F10000000000000000000010 /* JSONBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONBox.swift; sourceTree = "<group>"; };
+		F10000000000000000000011 /* CollieTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollieTheme.swift; sourceTree = "<group>"; };
+		F10000000000000000000012 /* Collie.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Collie.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		C0B1E0000000000000000002 /* Collie */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Collie; sourceTree = "<group>"; };
-/* End PBXFileSystemSynchronizedRootGroup section */
-
 /* Begin PBXFrameworksBuildPhase section */
-		C0B1E0000000000000000003 /* Frameworks */ = {
+		P10000000000000000000002 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -25,18 +58,114 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		C0B1E0000000000000000004 = {
+		G10000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
-				C0B1E0000000000000000002 /* Collie */,
-				C0B1E0000000000000000005 /* Products */,
+				G10000000000000000000002 /* Collie */,
+				G1000000000000000000000D /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		C0B1E0000000000000000005 /* Products */ = {
+		G10000000000000000000002 /* Collie */ = {
 			isa = PBXGroup;
 			children = (
-				C0B1E0000000000000000001 /* Collie.app */,
+				G10000000000000000000003 /* App */,
+				G10000000000000000000004 /* Domain */,
+				G10000000000000000000005 /* I18n */,
+				G10000000000000000000006 /* Identity */,
+				G10000000000000000000007 /* Screens */,
+				G10000000000000000000008 /* Session */,
+				G10000000000000000000009 /* Shell */,
+				G1000000000000000000000A /* Support */,
+				G1000000000000000000000B /* Theme */,
+			);
+			path = Collie;
+			sourceTree = "<group>";
+		};
+		G10000000000000000000003 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000001 /* CollieApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		G10000000000000000000004 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000002 /* DeviceRole.swift */,
+				F10000000000000000000003 /* Family.swift */,
+				F10000000000000000000004 /* Profile.swift */,
+				F10000000000000000000005 /* Review.swift */,
+				F10000000000000000000006 /* TaskIcons.swift */,
+				F10000000000000000000007 /* Tasks.swift */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		G10000000000000000000005 /* I18n */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000008 /* Catalog.swift */,
+			);
+			path = I18n;
+			sourceTree = "<group>";
+		};
+		G10000000000000000000006 /* Identity */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000009 /* DeviceIdentity.swift */,
+			);
+			path = Identity;
+			sourceTree = "<group>";
+		};
+		G10000000000000000000007 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				F1000000000000000000000A /* FlowsView.swift */,
+				F1000000000000000000000B /* HomeView.swift */,
+				F1000000000000000000000C /* RootView.swift */,
+				F1000000000000000000000D /* WizardsView.swift */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		G10000000000000000000008 /* Session */ = {
+			isa = PBXGroup;
+			children = (
+				F1000000000000000000000E /* GuestSession.swift */,
+			);
+			path = Session;
+			sourceTree = "<group>";
+		};
+		G10000000000000000000009 /* Shell */ = {
+			isa = PBXGroup;
+			children = (
+				F1000000000000000000000F /* ShellModel.swift */,
+			);
+			path = Shell;
+			sourceTree = "<group>";
+		};
+		G1000000000000000000000A /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000010 /* JSONBox.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		G1000000000000000000000B /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000011 /* CollieTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		G1000000000000000000000D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000012 /* Collie.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -44,36 +173,33 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		C0B1E0000000000000000006 /* Collie */ = {
+		T10000000000000000000001 /* Collie */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = C0B1E0000000000000000007 /* Build configuration list for PBXNativeTarget "Collie" */;
+			buildConfigurationList = C10000000000000000000003 /* Build configuration list for PBXNativeTarget "Collie" */;
 			buildPhases = (
-				C0B1E0000000000000000008 /* Sources */,
-				C0B1E0000000000000000003 /* Frameworks */,
-				C0B1E0000000000000000009 /* Resources */,
+				P10000000000000000000001 /* Sources */,
+				P10000000000000000000002 /* Frameworks */,
+				P10000000000000000000003 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			fileSystemSynchronizedGroups = (
-				C0B1E0000000000000000002 /* Collie */,
-			);
 			name = Collie;
 			productName = Collie;
-			productReference = C0B1E0000000000000000001 /* Collie.app */;
+			productReference = F10000000000000000000012 /* Collie.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		C0B1E000000000000000000A /* Project object */ = {
+		P00000000000000000000001 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastUpgradeCheck = 1600;
 			};
-			buildConfigurationList = C0B1E000000000000000000B /* Build configuration list for PBXProject "Collie" */;
+			buildConfigurationList = C10000000000000000000004 /* Build configuration list for PBXProject "Collie" */;
 			developmentRegion = ru;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -81,20 +207,18 @@
 				Base,
 				ru,
 			);
-			mainGroup = C0B1E0000000000000000004;
-			minimizedProjectReferenceProxies = 1;
-			preferredProjectObjectVersion = 77;
-			productRefGroup = C0B1E0000000000000000005 /* Products */;
+			mainGroup = G10000000000000000000001;
+			productRefGroup = G1000000000000000000000D /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				C0B1E0000000000000000006 /* Collie */,
+				T10000000000000000000001 /* Collie */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		C0B1E0000000000000000009 /* Resources */ = {
+		P10000000000000000000003 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -104,17 +228,34 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		C0B1E0000000000000000008 /* Sources */ = {
+		P10000000000000000000001 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B10000000000000000000001 /* CollieApp.swift in Sources */,
+				B10000000000000000000002 /* DeviceRole.swift in Sources */,
+				B10000000000000000000003 /* Family.swift in Sources */,
+				B10000000000000000000004 /* Profile.swift in Sources */,
+				B10000000000000000000005 /* Review.swift in Sources */,
+				B10000000000000000000006 /* TaskIcons.swift in Sources */,
+				B10000000000000000000007 /* Tasks.swift in Sources */,
+				B10000000000000000000008 /* Catalog.swift in Sources */,
+				B10000000000000000000009 /* DeviceIdentity.swift in Sources */,
+				B1000000000000000000000A /* FlowsView.swift in Sources */,
+				B1000000000000000000000B /* HomeView.swift in Sources */,
+				B1000000000000000000000C /* RootView.swift in Sources */,
+				B1000000000000000000000D /* WizardsView.swift in Sources */,
+				B1000000000000000000000E /* GuestSession.swift in Sources */,
+				B1000000000000000000000F /* ShellModel.swift in Sources */,
+				B10000000000000000000010 /* JSONBox.swift in Sources */,
+				B10000000000000000000011 /* CollieTheme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		C0B1E000000000000000000C /* Debug */ = {
+		C10000000000000000000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -124,7 +265,6 @@
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_DYNAMIC_NO_PIC = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
@@ -132,7 +272,7 @@
 			};
 			name = Debug;
 		};
-		C0B1E000000000000000000D /* Release */ = {
+		C10000000000000000000002 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -148,10 +288,9 @@
 			};
 			name = Release;
 		};
-		C0B1E000000000000000000E /* Debug */ = {
+		C10000000000000000000005 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
@@ -169,16 +308,15 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.colliestar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		C0B1E000000000000000000F /* Release */ = {
+		C10000000000000000000006 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
@@ -196,7 +334,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.colliestar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -205,25 +343,25 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		C0B1E0000000000000000007 /* Build configuration list for PBXNativeTarget "Collie" */ = {
+		C10000000000000000000003 /* Build configuration list for PBXNativeTarget "Collie" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				C0B1E000000000000000000E /* Debug */,
-				C0B1E000000000000000000F /* Release */,
+				C10000000000000000000005 /* Debug */,
+				C10000000000000000000006 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		C0B1E000000000000000000B /* Build configuration list for PBXProject "Collie" */ = {
+		C10000000000000000000004 /* Build configuration list for PBXProject "Collie" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				C0B1E000000000000000000C /* Debug */,
-				C0B1E000000000000000000D /* Release */,
+				C10000000000000000000001 /* Debug */,
+				C10000000000000000000002 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = C0B1E000000000000000000A /* Project object */;
+	rootObject = P00000000000000000000001 /* Project object */;
 }
