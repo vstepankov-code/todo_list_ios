@@ -60,31 +60,50 @@ struct HomeView: View {
     private func topBar(reviewCount: Int) -> some View {
         let phrases = shell.state.phrases
         let palette = colliePalette(scheme)
-        return HStack {
+        return HStack(spacing: 6) {
             Text(phrases.t("app_name"))
-                .font(.system(size: 20, weight: .semibold))
+                .font(.system(size: 26, weight: .heavy))
                 .foregroundStyle(palette.ink)
-            Spacer()
-            if reviewCount > 0 {
-                Text("\(reviewCount)")
-                    .font(.system(size: 13, weight: .semibold))
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(palette.green, in: Capsule())
-                    .foregroundStyle(palette.onGreen)
+                .lineLimit(1)
+            Spacer(minLength: 8)
+            tool("bell", phrases.t("tool_notifications"), badge: reviewCount, selected: shell.state.tab == .notifications) {
+                shell.openNotifications()
             }
-            tool(phrases.t("nav_notifications")) { shell.openNotifications() }
-            tool(phrases.t("nav_search")) { shell.openSearch() }
-            tool(phrases.t("nav_profile")) { shell.openProfile() }
+            tool("magnifyingglass", phrases.t("tool_search"), selected: shell.state.tab == .search) {
+                shell.openSearch()
+            }
+            tool("person", shell.state.signedIn ? phrases.t("profile_signed_in") : phrases.t("tool_profile"), marked: shell.state.signedIn, selected: shell.state.tab == .profile) {
+                shell.openProfile()
+            }
         }
-        .padding(.horizontal, 20)
+        .padding(.horizontal, 16)
         .padding(.top, 8)
     }
 
-    private func tool(_ title: String, action: @escaping () -> Void) -> some View {
-        Button(title, action: action)
-            .font(.system(size: 13, weight: .semibold))
-            .foregroundStyle(colliePalette(scheme).muted)
+    private func tool(_ symbol: String, _ label: String, badge: Int = 0, marked: Bool = false, selected: Bool, action: @escaping () -> Void) -> some View {
+        let palette = colliePalette(scheme)
+        let active = marked || selected
+        return Button(action: action) {
+            ZStack(alignment: .topTrailing) {
+                Image(systemName: symbol)
+                    .font(.system(size: 18, weight: .semibold))
+                    .frame(width: 42, height: 42)
+                    .foregroundStyle(active ? palette.green : palette.ink)
+                    .background(active ? palette.green.opacity(0.16) : palette.card, in: Circle())
+                    .overlay(Circle().stroke(active ? palette.green : palette.line, lineWidth: active ? 2.5 : 1))
+                if badge > 0 {
+                    Text(badge > 9 ? "9+" : "\(badge)")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(palette.onGreen)
+                        .padding(.horizontal, 4)
+                        .frame(minWidth: 16, minHeight: 16)
+                        .background(palette.green, in: Capsule())
+                        .offset(x: 4, y: -2)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
     }
 
     private var todayPage: some View {
@@ -253,19 +272,28 @@ struct HomeView: View {
                 let selected = shell.state.tab == tab
                 Button {
                     shell.selectTab(tab)
-                } label: {
+                }                 label: {
                     VStack(spacing: 4) {
+                        ZStack(alignment: .topTrailing) {
+                            Image(systemName: tabSymbol(tab))
+                                .font(.system(size: 18, weight: .semibold))
+                                .frame(width: 48, height: 32)
+                                .foregroundStyle(selected ? palette.onGreen : palette.muted)
+                                .background(selected ? palette.green : Color.clear, in: Capsule())
+                            if tab == .review && reviewCount > 0 {
+                                Circle()
+                                    .fill(selected ? palette.onGreen : palette.green)
+                                    .frame(width: 8, height: 8)
+                                    .offset(x: 2, y: 2)
+                            }
+                        }
                         Text(label(tab, phrases: phrases))
                             .font(.system(size: 11, weight: selected ? .semibold : .medium))
+                            .foregroundStyle(selected ? palette.green : palette.muted)
                             .lineLimit(1)
-                        if tab == .review && reviewCount > 0 {
-                            Circle().fill(selected ? palette.onGreen : palette.green).frame(width: 6, height: 6)
-                        }
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 8)
-                    .foregroundStyle(selected ? palette.onGreen : palette.muted)
-                    .background(selected ? palette.green : Color.clear, in: Capsule())
+                    .padding(.vertical, 4)
                 }
                 .buttonStyle(.plain)
             }
@@ -273,6 +301,20 @@ struct HomeView: View {
         .padding(.horizontal, 8)
         .padding(.vertical, 8)
         .background(palette.card)
+    }
+
+    private func tabSymbol(_ tab: HomeTab) -> String {
+        switch tab {
+        case .today: return "calendar"
+        case .tasks: return "checklist"
+        case .review: return "checkmark.circle"
+        case .family: return "person.2"
+        case .rewards: return "gift"
+        case .settings: return "gearshape"
+        case .notifications: return "bell"
+        case .search: return "magnifyingglass"
+        case .profile: return "person"
+        }
     }
 
     private func label(_ tab: HomeTab, phrases: Phrases) -> String {

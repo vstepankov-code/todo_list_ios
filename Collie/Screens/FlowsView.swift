@@ -236,8 +236,8 @@ struct ChildHomeView: View {
                 .padding(20)
             }
             HStack {
-                childTab(.today, phrases.t("nav_today"))
-                childTab(.rewards, phrases.t("nav_rewards"))
+                childTab(.today, phrases.t("nav_today"), "calendar")
+                childTab(.rewards, phrases.t("nav_rewards"), "gift")
             }
             .padding(8)
             .background(palette.card)
@@ -274,15 +274,25 @@ struct ChildHomeView: View {
         }
     }
 
-    private func childTab(_ tab: HomeTab, _ title: String) -> some View {
+    private func childTab(_ tab: HomeTab, _ title: String, _ symbol: String) -> some View {
         let selected = shell.state.tab == tab
         let palette = colliePalette(scheme)
-        return Button(title) { shell.selectTab(tab) }
-            .font(.system(size: 15, weight: .semibold))
+        return Button { shell.selectTab(tab) } label: {
+            VStack(spacing: 4) {
+                Image(systemName: symbol)
+                    .font(.system(size: 22, weight: .semibold))
+                    .frame(width: 56, height: 32)
+                    .foregroundStyle(selected ? palette.onGreen : palette.muted)
+                    .background(selected ? palette.green : Color.clear, in: Capsule())
+                Text(title)
+                    .font(.system(size: 12, weight: selected ? .semibold : .medium))
+                    .foregroundStyle(selected ? palette.green : palette.muted)
+            }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 12)
-            .foregroundStyle(selected ? palette.onGreen : palette.muted)
-            .background(selected ? palette.green : Color.clear, in: Capsule())
+            .padding(.vertical, 8)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(title)
     }
 }
 
